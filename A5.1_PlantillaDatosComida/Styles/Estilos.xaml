@@ -1,0 +1,179 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- ################################################## -->
+    <!-- Aquí se ponen los estilos creados para el proyecto -->
+
+    <!-- Para incluir las "Fonts" nuevas para la aplicación -->
+    <FontFamily x:Key="fontChinese">pack://application:,,,/Fonts/#Chinese Wok Food St</FontFamily>
+    <FontFamily x:Key="fontTaco">pack://application:,,,/Fonts/#Taco Salad</FontFamily>
+    <FontFamily x:Key="fontSlim">pack://application:,,,/Fonts/#Slim Summer</FontFamily>
+
+    <Style TargetType="TextBlock" x:Key="fontNombrePlato">
+        <Setter Property="HorizontalAlignment"
+                 Value="Center"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="China">
+                <Setter Property="FontFamily" Value="{StaticResource fontChinese}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="Mexicana">
+                <Setter Property="FontFamily" Value="{StaticResource fontTaco}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="Americana">
+                <Setter Property="FontFamily" Value="{StaticResource fontSlim}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- END "fonts" nuevas -->
+
+    <!-- Estilos para la "bandera" de cada país. -->
+    <Style TargetType="Image" x:Key="bandera">
+        <Setter Property="Width"
+                    Value="36"></Setter>
+        <Setter Property="Margin"
+                    Value="10,0,0,0"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="China">
+                <Setter Property="Source"
+                            Value="/Assets/china.png"></Setter>
+                <Setter Property="ToolTip"
+                            Value="Comida china"></Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="Mexicana">
+                <Setter Property="Source"
+                            Value="/Assets/mexico.png"></Setter>
+                <Setter Property="ToolTip"
+                            Value="Comida mexicana"></Setter>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=Tipo}" Value="Americana">
+                <Setter Property="Source"
+                            Value="/Assets/usa.png"></Setter>
+                <Setter Property="ToolTip"
+                            Value="Comida americana"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- END estilos "bandera" de cada país. -->
+
+    <!-- Estilos para "alergenos" -->
+    <Style TargetType="{x:Type Image}" x:Key="alergenos">
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Margin" Value="0,0,2,0"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
+    </Style>
+
+    <Style TargetType="{x:Type Image}" x:Key="glutenImagen" BasedOn="{StaticResource alergenos}">
+        <Setter Property="Source" Value="/Assets/gluten.png"/>
+        <Setter Property="ToolBar.ToolTip" Value="Gluten"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Gluten}" Value="True">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type Image}" x:Key="sojaImagen" BasedOn="{StaticResource alergenos}">
+        <Setter Property="Source" Value="/Assets/soybean.png"/>
+        <Setter Property="ToolBar.ToolTip" Value="Soja"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Soja}" Value="True">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type Image}" x:Key="lecheImagen" BasedOn="{StaticResource alergenos}">
+        <Setter Property="Source" Value="/Assets/milk.png"/>
+        <Setter Property="ToolBar.ToolTip" Value="Leche"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Leche}" Value="True">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type Image}" x:Key="sulfitosImagen" BasedOn="{StaticResource alergenos}">
+        <Setter Property="Source" Value="/Assets/sulfide.png"/>
+        <Setter Property="ToolBar.ToolTip" Value="Sulfitos"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Sulfitos}" Value="True">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- END estilos "alergenos" -->
+
+    <!-- Estilo para ListBox de la lista de platos.                   -->
+    <Style TargetType="ListBox" x:Key="estiloListaPlatos">
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+
+        <!-- Este es el PANEL a utilizar en la lista. -->
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <!-- Esta es la PLANTILLA de DATOS para cada plato. -->
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Border BorderThickness="1"
+                            BorderBrush="Black"
+                            Background="AliceBlue"
+                            Height="280"
+                            Width="240"
+                            Margin="10"
+                            Padding="10,0,10,5">
+                        <Border.Effect>
+                            <DropShadowEffect></DropShadowEffect>
+                        </Border.Effect>
+                        <StackPanel>
+                            <Viewbox Height="60">
+                                <TextBlock Text="{Binding Path=Nombre}"
+                                           Style="{StaticResource fontNombrePlato}">
+                                </TextBlock>
+                            </Viewbox>
+                            <Image Source="{Binding Path=Imagen}"
+                                   Margin="10,0,10,10"
+                                   Width="200"
+                                   Height="170"
+                                   Stretch="UniformToFill"></Image>
+                            <DockPanel LastChildFill="False">
+                                <Image Style="{StaticResource bandera}" DockPanel.Dock="Left"/>
+                                <StackPanel Orientation="Horizontal"
+                                            DockPanel.Dock="Right"
+                                            Margin="0,0,5,0">
+                                    <Image Style="{StaticResource glutenImagen}"/>
+                                    <Image Style="{StaticResource lecheImagen}"/>
+                                    <Image Style="{StaticResource sulfitosImagen}"/>
+                                    <Image Style="{StaticResource sojaImagen}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- END estilo de la LISTA. -->
+
+    <!-- Estilos para los elementos del formulario                                        -->
+    <!-- En caso de limpiar el formulario, se desactiva hasta que se seleccione un plato. -->
+    <Style TargetType="StackPanel" x:Key="formulario">
+        <Setter Property="IsEnabled" Value="True"></Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=PlatoSeleccionado}" Value="{x:Null}">
+                <Setter Property="IsEnabled" Value="False"></Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <!-- END estilos formulario -->
+</ResourceDictionary>

@@ -1,0 +1,16 @@
+﻿<Application x:Class="A5._1_PlantillaDatosComida.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:A5._1_PlantillaDatosComida"
+             StartupUri="Views/MainWindow.xaml">
+    
+    <!-- Indicamos donde están los estilos y plantillas. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+    
+</Application>

@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- DICCIONARIO DE RECURSOS -->
+    <!-- Para incluir las "fonts" nuevas para la aplicación sin tener que instalarlas en el PC. -->
+    <!-- En las propiedades de los archivos de estas fuentes se debe configurar como un RECURSO "BuildAction: Resource" -->
+
+    <FontFamily x:Key="fontChinese">
+        /Fonts/#Chinese Wok Food St
+    </FontFamily>
+
+    <FontFamily x:Key="fontTaco">
+        /Fonts/#Taco Salad
+    </FontFamily>
+
+    <FontFamily x:Key="fontSlim">
+        /Fonts/#Slim Summer
+    </FontFamily>
+
+    <!-- Fin fuentes tipográficas -->
+
+</ResourceDictionary>

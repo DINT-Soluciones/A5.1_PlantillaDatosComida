@@ -1,14 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     
-    <!-- ################################################## -->
-    <!-- Aquí se ponen los estilos creados para el proyecto -->
-
-    <!-- Para incluir las "Fonts" nuevas para la aplicación -->
-    <FontFamily x:Key="fontChinese">pack://application:,,,/Fonts/#Chinese Wok Food St</FontFamily>
-    <FontFamily x:Key="fontTaco">pack://application:,,,/Fonts/#Taco Salad</FontFamily>
-    <FontFamily x:Key="fontSlim">pack://application:,,,/Fonts/#Slim Summer</FontFamily>
-
+    <!-- Estilos para el nombre de los platos. -->
     <Style TargetType="TextBlock" x:Key="fontNombrePlato">
         <Setter Property="HorizontalAlignment"
                  Value="Center"></Setter>
@@ -24,7 +17,7 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
-    <!-- END "fonts" nuevas -->
+    <!-- Fin estilos para el nombre de los platos. -->
 
     <!-- Estilos para la "bandera" de cada país. -->
     <Style TargetType="Image" x:Key="bandera">

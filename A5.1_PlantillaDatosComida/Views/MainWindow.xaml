@@ -5,18 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:A5._1_PlantillaDatosComida"
         xmlns:vm="clr-namespace:A5._1_PlantillaDatosComida.ViewModels"
+        d:DataContext="{d:DesignInstance Type=vm:MainWindowVM, IsDesignTimeCreatable=True}"
         mc:Ignorable="d"
         Title="A5.1_SOLUCIÓN"
         MinHeight="600" MinWidth="650"
         Height="700" Width="1000"
         WindowStartupLocation="CenterScreen"
         >
-    
-    <!-- DataContext: aquí se enlaza a la Vista-Modelo correspondiente       --> 
-    <!-- Con esto tenemos visibilidad de las propiedades a enlazar "Binding".-->
-    <Window.DataContext>
-        <vm:MainWindowVM />
-    </Window.DataContext>
 
     <Window.Resources>
     <!-- Hemos llevado el código de estilos y plantillas a un archivo externo "Estilos.xaml" -->

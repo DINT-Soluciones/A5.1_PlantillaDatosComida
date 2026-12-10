@@ -39,7 +39,7 @@ namespace A5._1_PlantillaDatosComida.ViewModels
         // Gestión automática del comando "LimpiarSelecciónCommand" al utilizar
         // el atributo "RelayCommand".
         [RelayCommand]
-        public void LimpiarSelección()
+        private void LimpiarSelección()
         {
             PlatoSeleccionado = null;
         }

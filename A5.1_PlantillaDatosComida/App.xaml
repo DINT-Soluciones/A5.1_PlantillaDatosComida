@@ -4,7 +4,7 @@
              xmlns:local="clr-namespace:A5._1_PlantillaDatosComida"
              >
     
-    <!-- Indicamos donde están los estilos y plantillas. -->
+    <!-- Indicamos donde están los estilos y plantillas en un orden específico. -->
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
